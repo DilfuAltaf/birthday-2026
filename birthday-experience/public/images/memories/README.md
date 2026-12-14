@@ -4,7 +4,7 @@ Drop real photos here (WebP/AVIF preferred, JPG/PNG fine), then point an
 entry at the file in `src/scenes/birthday/birthdayData.ts`:
 
 - Background wall: `WALL_COLUMNS` in `birthdayData.ts`
-  (32 entries, ids `wall-01` … `wall-32`).
+  (9 entries, ids `wall-01` … `wall-09`).
 - Main gallery: `GALLERY_MEMORIES` in `birthdayData.ts`
   (12 entries, ids `gallery-01` … `gallery-12`).
 

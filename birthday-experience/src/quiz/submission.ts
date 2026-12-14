@@ -6,8 +6,12 @@ import { QUESTIONS } from './quizData'
  * Answers are POSTed as JSON to a Google Apps Script Web App
  * (see `google-apps-script/` in the repo root for the endpoint code
  * and deployment steps). The endpoint URL comes from the
- * `VITE_GOOGLE_SCRIPT_URL` environment variable — no credentials or
- * spreadsheet details ever live in frontend code.
+ * `VITE_GOOGLE_SCRIPT_URL` environment variable when set, falling
+ * back to the deployed endpoint below — production builds (e.g.
+ * Vercel building from git) never see the gitignored `.env.local`,
+ * so without the fallback they would submit nowhere. The macro URL
+ * is a public endpoint identifier (it ships in the JS bundle
+ * either way), not a credential; no spreadsheet details live here.
  *
  * The result is honest by construction: `sent` only when the endpoint
  * accepted the submission, `unconfigured` when no URL is set (nothing
@@ -34,6 +38,10 @@ export type QuizSubmissionResult =
   | { status: 'unconfigured' }
   | { status: 'failed'; message: string }
 
+/** Deployed Apps Script endpoint; `VITE_GOOGLE_SCRIPT_URL` overrides it when set. */
+const DEFAULT_GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycby1aQJO2F1_qSd_gRiZLD4e60oXYcgbUsz25RH4rpDM0OTlaiQhq7OxEIdGeYc6XFphlQ/exec'
+
 function createSubmissionId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID()
@@ -59,7 +67,7 @@ export function buildSubmissionPayload(
 export async function submitQuizAnswers(
   answers: readonly (string | null)[],
 ): Promise<QuizSubmissionResult> {
-  const url = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim()
+  const url = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim() || DEFAULT_GOOGLE_SCRIPT_URL
   if (!url) {
     return { status: 'unconfigured' }
   }

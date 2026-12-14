@@ -1,0 +1,124 @@
+@layer components {
+  /*
+   * Find the Secret Letter — moonlit garden atmosphere.
+   * Same token palette and pixel steps as the rest of the experience,
+   * with the horizon glow centred on the path instead of the corner.
+   */
+
+  .find-ink-fill {
+    fill: #140a17;
+  }
+
+  .find-sky {
+    background-color: var(--color-dark-purple);
+    background-image:
+      radial-gradient(
+        ellipse 52% 30% at 50% 30%,
+        rgb(233 183 197 / 0.13),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 66% 36% at 50% 86%,
+        rgb(184 111 131 / 0.18),
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        #171125 0%,
+        var(--color-dark-purple) 42%,
+        #33182c 78%,
+        var(--color-deep-burgundy) 100%
+      );
+  }
+
+  .find-twinkle {
+    animation: find-twinkle 7s ease-in-out infinite;
+  }
+
+  .find-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: find-glow 8s ease-in-out infinite;
+  }
+
+  .find-mist {
+    animation: find-mist 46s ease-in-out infinite alternate;
+  }
+
+  .find-firefly-dot {
+    animation-name: find-firefly;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes find-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  45% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes find-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes find-mist {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes find-firefly {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(5px, -6px, 0);
+  }
+  70% {
+    opacity: 0.4;
+  }
+  80% {
+    transform: translate3d(-4px, -2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-twinkle,
+  .find-glow,
+  .find-mist,
+  .find-firefly-dot {
+    animation: none;
+  }
+
+  .find-glow {
+    opacity: 0.85;
+  }
+
+  .find-firefly-dot {
+    opacity: 0.55;
+  }
+}

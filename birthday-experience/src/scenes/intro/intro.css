@@ -1,0 +1,73 @@
+/*
+ * Loading + welcome interaction motion: segmented loading bar,
+ * twinkling pixel stars, the YES! heart pop, and the smooth travel
+ * of the evasive NO button.
+ */
+
+@keyframes intro-load-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes intro-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes intro-heart-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -52px, 0) scale(1.05);
+  }
+}
+
+.intro-loading-bar-fill {
+  animation: intro-load-fill 1.7s steps(14, end) forwards;
+}
+
+.intro-star {
+  animation: intro-twinkle 2.8s steps(1, end) infinite;
+}
+
+.intro-heart-pop {
+  animation: intro-heart-pop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-no-btn {
+  transition:
+    left 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    top 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loading-bar-fill,
+  .intro-star,
+  .intro-heart-pop {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .intro-heart-pop {
+    opacity: 0;
+  }
+
+  .welcome-no-btn {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,250 @@
+@layer components {
+  /*
+   * Opening-scene atmosphere.
+   *
+   * Scene-local shades sit alongside design-system tokens (never replace them):
+   * the darkest ink is only used for near-camera silhouettes and shadows.
+   */
+  .opening-scene {
+    --opening-ink: #140a17;
+  }
+
+  .opening-ink-fill {
+    fill: var(--opening-ink);
+  }
+
+  .opening-sky {
+    background-color: var(--color-dark-purple);
+    background-image:
+      radial-gradient(
+        ellipse 46% 34% at 61% 19%,
+        rgb(233 183 197 / 0.13),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 70% 36% at 50% 84%,
+        rgb(184 111 131 / 0.12),
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        #171125 0%,
+        var(--color-dark-purple) 40%,
+        #2a1424 74%,
+        var(--color-deep-burgundy) 100%
+      );
+  }
+
+  .opening-scrim {
+    background-image:
+      linear-gradient(
+        to top,
+        rgb(33 26 53 / 0.96) 0%,
+        rgb(33 26 53 / 0.78) 22%,
+        rgb(33 26 53 / 0.15) 58%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(33 26 53 / 0.72) 0%,
+        transparent 24%
+      );
+  }
+
+  .opening-twinkle {
+    animation: opening-twinkle 7s ease-in-out infinite;
+  }
+
+  .opening-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: opening-glow 8s ease-in-out infinite;
+  }
+
+  .opening-glow-soft {
+    animation: opening-glow-soft 10s ease-in-out infinite;
+  }
+
+  .opening-window {
+    animation: opening-window 9s ease-in-out infinite;
+  }
+
+  .opening-cloud {
+    animation: opening-cloud 40s ease-in-out infinite alternate;
+  }
+
+  .opening-mist {
+    animation: opening-mist 46s ease-in-out infinite alternate;
+  }
+
+  .opening-smoke {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: opening-smoke 9s linear infinite;
+  }
+
+  .opening-mote {
+    animation-name: opening-mote;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .opening-firefly {
+    animation-name: opening-firefly;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes opening-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  45% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes opening-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes opening-glow-soft {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes opening-window {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes opening-cloud {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes opening-mist {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes opening-smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  20% {
+    opacity: 0.25;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes opening-mote {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 0.3;
+    transform: translate3d(6px, -14px, 0);
+  }
+  85% {
+    opacity: 0;
+    transform: translate3d(-4px, -28px, 0);
+  }
+}
+
+@keyframes opening-firefly {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(5px, -6px, 0);
+  }
+  70% {
+    opacity: 0.4;
+  }
+  80% {
+    transform: translate3d(-4px, -2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-twinkle,
+  .opening-glow,
+  .opening-glow-soft,
+  .opening-window,
+  .opening-cloud,
+  .opening-mist,
+  .opening-smoke,
+  .opening-mote,
+  .opening-firefly {
+    animation: none;
+  }
+
+  .opening-glow {
+    opacity: 0.85;
+  }
+
+  .opening-window {
+    opacity: 0.75;
+  }
+
+  .opening-smoke {
+    opacity: 0.18;
+  }
+
+  .opening-mote {
+    opacity: 0.3;
+  }
+
+  .opening-firefly {
+    opacity: 0.55;
+  }
+}

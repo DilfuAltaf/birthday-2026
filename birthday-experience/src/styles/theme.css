@@ -1,0 +1,215 @@
+/*
+ * Design tokens — A Little World, Just for You.
+ *
+ * Tailwind CSS v4 `@theme` block. Every token becomes a utility:
+ *   --color-surface        -> bg-surface / text-surface / border-surface
+ *   --color-text-muted     -> text-text-muted
+ *   --font-display         -> font-display
+ *   --text-display-lg      -> text-display-lg
+ *   --shadow-pixel         -> shadow-pixel
+ *   --ease-cinematic       -> ease-cinematic
+ *
+ * Layer order:
+ *   1. core palette (the seven colours from the brief, verbatim)
+ *   2. semantic tokens (background, surface, primary, ...)
+ *   3. typography, spacing, shadows, motion
+ *
+ * Semantic utilities are what components should use. Reach for a core colour
+ * only when a surface genuinely needs one of the seven exact hues.
+ * Keep src/lib/palette.ts in sync when a value changes.
+ */
+
+@theme {
+  /* =====================================================================
+   * 1. Core palette
+   * ================================================================== */
+  --color-deep-burgundy: #321725;
+  --color-dark-burgundy: #24101f;
+  --color-dusty-pink: #b86f83;
+  --color-soft-pink: #e9b7c5;
+  --color-cream: #f3e5d5;
+  --color-warm-white: #fff8f2;
+  --color-dark-purple: #211a35;
+
+  /* One derived neutral for raised surfaces; tints existing burgundy. */
+  --color-raised-burgundy: #3b1e2c;
+
+  /* =====================================================================
+   * 2. Semantic tokens
+   * ================================================================== */
+  /* Background — the night the world sits in. */
+  --color-background: var(--color-dark-purple);
+  --color-background-deep: var(--color-dark-burgundy);
+
+  /* Surface — panels, cards, dialog frames. */
+  --color-surface: var(--color-deep-burgundy);
+  --color-surface-raised: var(--color-raised-burgundy);
+  --color-surface-sunken: var(--color-dark-burgundy);
+
+  /* Primary — main actions, links, focus, selected states. */
+  --color-primary: var(--color-dusty-pink);
+  --color-primary-hover: var(--color-soft-pink);
+  --color-primary-active: #a35f73;
+
+  /* Secondary — supporting emphasis and hover highlights. */
+  --color-secondary: var(--color-soft-pink);
+
+  /* Accent — paper, letters, markers, warm highlights. */
+  --color-accent: var(--color-cream);
+
+  /* Text */
+  --color-text: var(--color-warm-white);
+  --color-text-muted: #cbb9bc;
+  --color-text-subtle: #a38f95;
+
+  /* Borders */
+  --color-border: rgb(233 183 197 / 0.2);
+  --color-border-strong: rgb(233 183 197 / 0.42);
+
+  /* Interactive states — neutral wash for hover/pressed surfaces. */
+  --color-interactive: rgb(255 248 242 / 0.06);
+  --color-interactive-hover: rgb(255 248 242 / 0.1);
+  --color-focus: var(--color-soft-pink);
+
+  /* =====================================================================
+   * 3. Typography
+   * ================================================================== */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+
+  /* Readable interface / body scale */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-caption--line-height: 1.5;
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-body-sm--line-height: 1.6;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.65;
+  --text-body-lg: clamp(1.0625rem, 0.35vw + 1rem, 1.1875rem);
+  --text-body-lg--line-height: 1.7;
+  --text-lede: clamp(1.25rem, 0.7vw + 1.1rem, 1.5rem);
+  --text-lede--line-height: 1.6;
+
+  /* Romantic display scale (fluid, mobile-first) */
+  --text-display-sm: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-display-sm--line-height: 1.1;
+  --text-display-md: clamp(2.25rem, 5.5vw, 3.75rem);
+  --text-display-md--line-height: 1.05;
+  --text-display-lg: clamp(2.75rem, 8vw, 5.25rem);
+  --text-display-lg--line-height: 1;
+
+  /* Game UI scale — Press Start 2P is wide, keep sizes small */
+  --text-pixel-2xs: 0.5rem; /* 8px  */
+  --text-pixel-2xs--line-height: 1.9;
+  --text-pixel-xs: 0.625rem; /* 10px */
+  --text-pixel-xs--line-height: 1.8;
+  --text-pixel-sm: 0.75rem; /* 12px */
+  --text-pixel-sm--line-height: 1.7;
+  --text-pixel-base: 0.875rem; /* 14px */
+  --text-pixel-base--line-height: 1.6;
+  --text-pixel-lg: 1.125rem; /* 18px */
+  --text-pixel-lg--line-height: 1.5;
+  --text-pixel-xl: 1.5rem; /* 24px */
+  --text-pixel-xl--line-height: 1.4;
+
+  /* =====================================================================
+   * 4. Layout scale
+   * ================================================================== */
+  --container-page: 72rem;
+  --container-narrow: 42rem;
+  --container-wide: 90rem;
+  --container-prose: 65ch;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 2rem);
+  --spacing-section: clamp(3.5rem, 8vw, 7rem);
+  --spacing-section-tight: clamp(2rem, 5vw, 3.5rem);
+
+  /* =====================================================================
+   * 5. Shadows — pixel art uses hard offset shadows, never soft blur
+   * ================================================================== */
+  --shadow-pixel-sm: 2px 2px 0 0 #140a17;
+  --shadow-pixel: 4px 4px 0 0 #140a17;
+  --shadow-pixel-lg: 6px 6px 0 0 #140a17;
+  --shadow-panel: 6px 6px 0 0 rgb(20 10 23 / 0.85),
+    0 32px 80px -40px rgb(0 0 0 / 0.9);
+  --shadow-glow-primary: 0 0 34px rgb(184 111 131 / 0.35);
+  --shadow-glow-soft: 0 0 48px rgb(233 183 197 / 0.22);
+
+  /* =====================================================================
+   * 6. Motion
+   * ================================================================== */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-steps: steps(4, end);
+
+  /* Ambient, opt-in only — never forced on content. */
+  --animate-float: float-soft 7s var(--ease-soft) infinite;
+  --animate-drift: drift 18s var(--ease-soft) infinite;
+  --animate-blink: blink 1.1s steps(1, end) infinite;
+  --animate-flicker: pixel-flicker 7s steps(1, end) infinite;
+  --animate-sheen: sheen 3.2s var(--ease-soft) infinite;
+
+  @keyframes float-soft {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(14px, -20px, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pixel-flicker {
+    0%,
+    90%,
+    100% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 0.55;
+    }
+    94% {
+      opacity: 0.92;
+    }
+    97% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes sheen {
+    0% {
+      transform: translateX(-120%);
+    }
+    60%,
+    100% {
+      transform: translateX(220%);
+    }
+  }
+}

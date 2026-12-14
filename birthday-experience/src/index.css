@@ -1,0 +1,10 @@
+/*
+ * Global stylesheet entry point.
+ * Order matters: fonts -> Tailwind + tokens -> base -> craft utilities.
+ */
+
+@import './styles/fonts.css';
+@import 'tailwindcss';
+@import './styles/theme.css';
+@import './styles/base.css';
+@import './styles/utilities.css';

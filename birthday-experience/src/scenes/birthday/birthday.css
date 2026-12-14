@@ -1,0 +1,130 @@
+/*
+ * Pixelated Endless Memories Wall — layout & loop animation.
+ *
+ * The wall is a CSS grid of vertical columns (2 on mobile, 3 on
+ * tablet, the full 4 on desktop). Each column owns a track holding
+ * two identical copies of its list; the track animates from
+ * translateY(-50%) to 0 (downward motion) over a per-column
+ * duration, with a negative per-column delay as its starting
+ * offset. Because both copies are identical and every copy carries
+ * its trailing gap as bottom padding, -50% lands exactly on the
+ * second copy — the loop is seamless with no blank space.
+ *
+ * Transform-only animation keeps this GPU-friendly; nothing here
+ * triggers layout or React re-renders.
+ */
+
+.memories-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.mem-wall-column {
+  /* Soft fade at both ends so cards melt into the vignette. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.mem-wall-track {
+  display: flex;
+  flex-direction: column;
+  animation-name: mem-wall-down;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.mem-wall-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Trailing gap lives inside the copy so the -50% loop point tiles exactly. */
+  padding-bottom: 1rem;
+}
+
+@keyframes mem-wall-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Gentle drifting pixel particles over the wall. */
+.mem-particle {
+  animation-name: mem-particle-twinkle;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes mem-particle-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Tablet: 3 columns (the 4th rests). */
+@media (min-width: 768px) {
+  .memories-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mem-wall-column:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Desktop: the full four-column wall. */
+@media (min-width: 1024px) {
+  .memories-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mem-wall-column:nth-child(4) {
+    display: block;
+  }
+}
+
+/* Mobile: only columns 1–2 render; 3–4 rest to save GPU/battery. */
+@media (max-width: 767px) {
+  .mem-wall-column:nth-child(3),
+  .mem-wall-column:nth-child(4) {
+    display: none;
+  }
+}
+
+/*
+ * Reduced motion: park every column at the top of its first copy —
+ * a static collage with no scrolling. (The global base layer also
+ * neutralises animations; this keeps the end state explicit.)
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mem-wall-track {
+    animation: none;
+    transform: none;
+  }
+
+  .mem-particle {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+/*
+ * One Last Thing — scene atmosphere.
+ * Deep burgundy/dark-purple gradient with a soft radial glow where
+ * the bouquet sits, plus a few gently twinkling pixel particles.
+ * The 3D canvas itself is transparent so this backdrop shows through.
+ */
+
+.one-last-thing-bg {
+  background:
+    radial-gradient(ellipse 55% 45% at 62% 46%, rgb(184 111 131 / 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(50 23 37 / 0.55) 0%, transparent 70%),
+    linear-gradient(160deg, #211a35 0%, #321725 48%, #24101f 100%);
+}
+
+.bouquet-glow {
+  background: radial-gradient(
+    circle at center,
+    rgb(233 183 197 / 0.13) 0%,
+    rgb(184 111 131 / 0.06) 42%,
+    transparent 68%
+  );
+}
+
+.o-l-t-particle {
+  animation-name: o-l-t-twinkle;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes o-l-t-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o-l-t-particle {
+    animation: none;
+  }
+}

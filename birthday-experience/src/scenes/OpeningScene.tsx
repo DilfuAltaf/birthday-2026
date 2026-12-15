@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { EASE_CINEMATIC } from '../lib/motion'
+import { playPop } from '../lib/sfx'
 import { OpeningBackground } from './opening/OpeningBackground'
 import { OpeningEffects } from './opening/OpeningEffects'
 import { OpeningForeground } from './opening/OpeningForeground'
@@ -57,6 +58,7 @@ export function OpeningScene({ onEnter, ambientAudioSrc }: OpeningSceneProps) {
 
   const handleEnter = () => {
     if (leaving) return
+    playPop(0.85)
     setLeaving(true)
     timerRef.current = window.setTimeout(
       onEnter,

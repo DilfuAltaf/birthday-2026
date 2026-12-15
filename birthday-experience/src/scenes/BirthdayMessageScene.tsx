@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ChevronDown, Flower2 } from 'lucide-react'
 import { PixelBadge, PixelButton } from '../components/ui'
 import { EASE_CINEMATIC } from '../lib/motion'
+import { playBirthdayPop, startBirthdayCalm, stopBirthdayCalm } from '../lib/sfx'
 import { BirthdayGreetingCard } from './birthday/BirthdayGreetingCard'
 import { MemoriesWall } from './birthday/MemoriesWall'
 
@@ -26,6 +27,17 @@ export function BirthdayMessageScene({ onOneLastThing }: BirthdayMessageScenePro
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  // Arrival: party-popper burst, then the calm music-box tune loops
+  // behind the greeting until she leaves this scene.
+  useEffect(() => {
+    playBirthdayPop()
+    const timer = window.setTimeout(startBirthdayCalm, 900)
+    return () => {
+      window.clearTimeout(timer)
+      stopBirthdayCalm()
+    }
   }, [])
 
   return (

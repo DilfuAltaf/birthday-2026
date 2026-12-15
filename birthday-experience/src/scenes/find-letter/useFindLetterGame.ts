@@ -5,6 +5,7 @@ import {
   HINTS,
   INITIAL_FEEDBACK,
 } from './objects'
+import { playFoundChime, playObjectClick, playPaperOpen, playPop } from '../../lib/sfx'
 import type { GardenObjectId, HideSpotId } from './objects'
 
 export type FindLetterPhase = 'intro' | 'exploring' | 'letter-found' | 'letter-opened'
@@ -47,6 +48,7 @@ export function useFindLetterGame() {
 
   const startExploring = useCallback(() => {
     if (phase !== 'intro') return
+    playPop(0.9)
     setFeedback({ sequence: 0, text: INITIAL_FEEDBACK, kind: 'hint' })
     setPhase('exploring')
   }, [phase])
@@ -58,6 +60,8 @@ export function useFindLetterGame() {
       const definition = GARDEN_OBJECTS.find((object) => object.id === id)
       if (!definition) return
 
+      playObjectClick(id)
+
       setInspectedIds((current) => {
         const next = new Set(current)
         next.add(id)
@@ -65,6 +69,7 @@ export function useFindLetterGame() {
       })
 
       if (id === hidingSpot) {
+        playFoundChime()
         setFeedback({
           sequence: Date.now(),
           text: definition.foundFeedback ?? 'You found the little envelope!',
@@ -84,6 +89,7 @@ export function useFindLetterGame() {
   )
 
   const openEnvelope = useCallback(() => {
+    playPaperOpen()
     setPhase((current) => (current === 'letter-found' ? 'letter-opened' : current))
   }, [])
 

@@ -1,5 +1,6 @@
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
+import { unlockAudio } from './lib/sfx'
 import { OpeningScene } from './scenes/OpeningScene'
 import { LoadingScreen } from './scenes/intro/LoadingScreen'
 import { WelcomeScene } from './scenes/welcome/WelcomeScene'
@@ -42,6 +43,18 @@ function App() {
   // over to the quiz and dissolves once the quiz page is in place.
   const [letterZoom, setLetterZoom] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+
+  // Browsers only allow sound after a real interaction — unlock the
+  // audio context on the first pointer/key press so later scenes work.
+  useEffect(() => {
+    const unlock = () => unlockAudio()
+    window.addEventListener('pointerdown', unlock)
+    window.addEventListener('keydown', unlock)
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
+  }, [])
 
   return (
     <>

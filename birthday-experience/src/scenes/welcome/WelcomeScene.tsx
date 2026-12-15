@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { PixelButton, PixelHeart } from '../../components/ui'
 import { EASE_CINEMATIC } from '../../lib/motion'
+import { playPop } from '../../lib/sfx'
 import { PixelDecoration } from '../birthday/PixelDecorations'
 import '../intro/intro.css'
 
@@ -164,11 +165,13 @@ export function WelcomeScene({ onYes }: WelcomeSceneProps) {
 
   const handleNoClick = () => {
     if (acceptedRef.current) return
+    playPop(1.35)
     dodge()
   }
 
   const handleYes = () => {
     if (acceptedRef.current) return
+    playPop(1)
     acceptedRef.current = true
     setAccepted(true)
     setMessage(null)
@@ -322,10 +325,14 @@ export function WelcomeScene({ onYes }: WelcomeSceneProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            onClick={() => setIntroVisible(false)}
+            onClick={() => {
+              playPop(0.9)
+              setIntroVisible(false)
+            }}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault()
+                playPop(0.9)
                 setIntroVisible(false)
               }
             }}
